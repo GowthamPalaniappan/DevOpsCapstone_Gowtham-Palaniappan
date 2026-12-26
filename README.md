@@ -187,6 +187,65 @@ docker history output
  <img width="786" height="21" alt="image" src="https://github.com/user-attachments/assets/76ed20ef-251d-47e1-9147-a8890cdeaedd" />
  <img width="1064" height="86" alt="image" src="https://github.com/user-attachments/assets/2bfed8c7-13de-4ccd-b5c5-00d15bde31b1" />
 
+## Question 6: Docker network
+1. To create a bridge network hello-net
+   ```bash
+   docker network create hello-net
+   ```
+2. Run web1 app on the hello-net network
+   ```bash
+   docker run -d --name web1 --network hello-net hello-app:v1
+   ```
+3. Run web2 app on the hello-net network and call  http://web1:5000 from inside it, using Python’s urllib
+   ```bash
+   docker run -d --name web2 --network hello-net hello-app:v1
+   docker exec -it web2 sh
+   $ python
+   Python 3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0] on linux
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>> import urllib.request
+   >>> response = urllib.request.urlopen("http://web1:5000")
+   >>> print(response.read().decode())
+   Hello from Python! Visits: 1
+   
+   >>> exit()
+   $ exit
+   ```
+4. To stop and remove web1 and web2
+   ```bash
+   docker rm -f web1 web2
+   ```
+5. To start both containers on default bridge
+   ```bash
+    docker run -d --name web1 hello-app:v1
+     docker run -d --name web2 hello-app:v1
+   ```
+6. Calling web1 from inside web2
+   ```bash
+    docker exec -it web2 sh
+   $ python
+   Python 3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0] on linux
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>> import urllib.request
+   >>> response=urllib.request.urlopen("http://web1:5000")
+   ```
+   socket.gaierror: [Errno -2] Name or service not known
+   
+   It happens because the default bridge does not provide automatic conatiner-name DNS resolution whereas a custom bridge network provides automatic conatiner-name DNS resolution.
+
+7. To inspect hello-net network
+   ```bash
+    docker network inspect hello-net
+   ```
+<img width="922" height="983" alt="image" src="https://github.com/user-attachments/assets/304c3df8-77b3-4436-98ee-62e091baee21" />
+<img width="713" height="363" alt="image" src="https://github.com/user-attachments/assets/e160436c-3aed-4899-935c-c5be429acee4" />
+<img width="593" height="725" alt="image" src="https://github.com/user-attachments/assets/62d85336-7151-48ae-b2dc-2343659df4a3" />
+
+IP addresses:
+
+web1: 172.19.0.2
+web2: 172.19.0.3
+
 
 
 
