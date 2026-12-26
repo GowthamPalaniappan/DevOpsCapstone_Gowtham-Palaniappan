@@ -246,7 +246,167 @@ IP addresses:
 web1: 172.19.0.2
 web2: 172.19.0.3
 
+## Question 7: Docker Compose
 
+Commands Used:
+   ```bash
+   vim .env
+   vim docker-compose.yml
+   docker compose up -d --build
+   docker compose ps
+   docker compose logs
+   curl http://localhost:5000
+   curl http://localhost:5003
+   docker compose down
+   ```
+   .env
+   
+   <img width="415" height="34" alt="Screenshot 2026-12-26 205358" src="https://github.com/user-attachments/assets/af71cfc3-a9b3-425e-a172-6d0e675bcc5c" />
+
+docker-compose.yml
+
+<img width="753" height="703" alt="Screenshot 2026-12-26 205320" src="https://github.com/user-attachments/assets/89dfb743-ac1b-4ce9-a72d-d17940931e1c" />
+
+<img width="930" height="771" alt="Screenshot 2026-12-26 210343" src="https://github.com/user-attachments/assets/2f48767d-3971-4e42-b9aa-252a6c0ceea2" />
+docker compose ps output and both services responses
+
+<img width="1317" height="494" alt="Screenshot 2026-12-26 210407" src="https://github.com/user-attachments/assets/6b54f9ce-cd25-48dc-9073-bd8045f2eeb3" />
+
+## Question 8: Kubernetes on minikube
+Commands Used:
+   ```bash
+   minikube start --driver=docker
+   kubectl cluster-info
+   kubectl get nodes
+   kubectl get pods -n kube-system
+   kubectl create namespace capstone
+   minikube image load hello-app:v2
+   ```
+ Q. Describe the roles of the API server, scheduler, etcd and kubelet in one line each
+
+ API Sever: It is the main entry point for kubernetes and handles the request from users.
+ Scheduler: It assigns the new pods to nodes
+ etcd: Stores kubernetes cluster data and configurations
+ Kubelet: It ensures the containers inside the pods are running properly
+
+ 
+   <img width="936" height="547" alt="Screenshot 2026-12-26 211655" src="https://github.com/user-attachments/assets/1608d00d-3365-4e92-b612-8ac4894e55d6" />
+
+## Question 9: Kubernetes containers
+
+Commands Used:
+   ```bash
+   vim deployment.yaml
+   vim service.yaml
+   kubectl apply -f deployment.yaml
+   kubectl apply -f service.yaml
+   kubectl get deployments -n capstone
+   kubectl get pods -n capstone
+   kubectl get services -n capstone
+   minikube service hello-service -n capstone
+   ```
+   Scale to four replicas:
+   ```bash
+   kubectl scale deployment hello-app --replicas=4 -n capstone
+   kubectl get pods -n capstone
+   ```
+   Delete a pod and verify replacement:
+   ```bash
+   kubectl delete pod hello-app-6c46ff9cdd-mpzm2 -n capstone
+   kubectl get pods -n capstone
+   ```
+   Rolling Update:
+   ```bash
+   docker build -t hello-app:v3 .
+   minikube image load hello-app:v3
+   kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+   kubectl rollout status deployment/hello-app -n capstone
+   ```
+   Rollout history:
+   ```bash
+   kubectl rollout history deployment/hello-app -n capstone
+   ```
+   Rollback:
+   ```bash
+   kubectl rollout undo deployment/hello-app -n capstone
+   kubectl rollout status deployment/hello-app -n capstone
+   kubectl rollout history deployment/hello-app -n capstone
+   ```
+deployment.yaml
+
+<img width="362" height="689" alt="Screenshot 2026-12-26 223347" src="https://github.com/user-attachments/assets/9e364906-d162-40f0-ba66-5839c701c91a" />
+
+service.yaml
+
+<img width="217" height="234" alt="Screenshot 2026-12-26 223441" src="https://github.com/user-attachments/assets/3ecd9c88-0da7-49ef-b001-46e718505d0a" />
+
+<img width="837" height="546" alt="Screenshot 2026-12-26 230140" src="https://github.com/user-attachments/assets/b24b041a-00bd-464e-8041-9a41768123be" />
+<img width="925" height="430" alt="Screenshot 2026-12-26 230227" src="https://github.com/user-attachments/assets/f94b6650-dba0-4be8-a961-f6b643bfdcbd" />
+<img width="1056" height="810" alt="Screenshot 2026-12-26 230322" src="https://github.com/user-attachments/assets/cd68dbe0-c494-4b2d-96c0-fc66bb6e8adb" />
+<img width="1894" height="341" alt="Screenshot 2026-12-26 230404" src="https://github.com/user-attachments/assets/edecd831-120a-45dd-b340-870863de47ea" />
+App response:
+
+
+<img width="278" height="121" alt="Screenshot 2026-12-26 221236" src="https://github.com/user-attachments/assets/ae6d05af-84ba-4e6a-b38e-5ecfdb5235f5" />
+
+## Question 10: Kubernetes volume
+Commands Used:
+```bash
+vim pvc.yaml
+kubectl apply -f pvc.yaml
+kubectl scale deployment hello-app --replicas=1 -n capstone
+kubectl get pods -n capstone
+vim deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/hello-app -n capstone
+minikube service hello-service -n capstone
+kubectl get pods -n capstone
+kubectl delete pod hello-app-6fbbd578f9-npzpv -n capstone
+kubectl get pods -n capstone
+minikube service hello-service -n capstone
+vim config.txt
+kubectl create configmap hello-config --from-file=config.txt -n capstone
+kubectl get configmap hello-config -n capstone
+vim deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+kubectl exec -it POD_NAME -n capstone -- cat /config/config.txt
+```
+Q. Explain the difference between emptyDir and a PersistentVolumeClaim
+Ans: emptyDir: It is a blank folder for a pod when it starts on a node.Containers inside the pod can share files there.It gets deleted after the pod is deleted.
+PersistentVolumeClaim: It is a durable storage where the data persists even after pod deletion.
+
+pvc.yaml
+
+<img width="257" height="199" alt="Screenshot 2026-12-27 013953" src="https://github.com/user-attachments/assets/4a3f2110-d436-441f-a223-d5157cb52e91" />
+
+config.txt
+
+<img width="303" height="42" alt="Screenshot 2026-12-27 015514" src="https://github.com/user-attachments/assets/9c4120cd-b7ba-4994-9328-4977b51b739b" />
+
+deployment.yaml
+
+<img width="367" height="950" alt="Screenshot 2026-12-27 015922" src="https://github.com/user-attachments/assets/dc66f10d-3ea6-49e0-8e9e-c98fe7c407bf" />
+
+<img width="927" height="92" alt="Screenshot 2026-12-27 015556" src="https://github.com/user-attachments/assets/ad1e5667-705c-4c52-82fa-8fa177d7257a" />
+<img width="912" height="921" alt="Screenshot 2026-12-27 015635" src="https://github.com/user-attachments/assets/e0355c6f-0eb6-4895-8462-2e85089de8bb" />
+<img width="1043" height="341" alt="Screenshot 2026-12-27 015657" src="https://github.com/user-attachments/assets/8865d9bf-aae4-4387-9542-55b7ac52d161" />
+get pv,pvc output
+<img width="1532" height="107" alt="Screenshot 2026-12-27 020030" src="https://github.com/user-attachments/assets/0cae1812-940a-4d9f-8af8-3f46cd3713b2" />
+
+
+
+
+
+
+
+
+
+
+   
+
+ 
 
 
    
