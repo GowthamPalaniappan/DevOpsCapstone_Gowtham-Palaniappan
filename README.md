@@ -18,7 +18,8 @@ git remote add origin https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowth
    vim requirements.txt
    ```
    app.py
-<img width="638" height="348" alt="image" src="https://github.com/user-attachments/assets/45098371-8288-425c-b308-6bbfe1fabdad" />
+<img width="637" height="353" alt="image" src="https://github.com/user-attachments/assets/0a9af81b-e97f-45c5-bd83-ed7bf3b406ee" />
+
 
 requirements.txt
 
@@ -35,7 +36,7 @@ Active board at the end
 <img width="1582" height="875" alt="image" src="https://github.com/user-attachments/assets/2b66e0af-f969-4695-b584-a961de4ef46d" />
 
 ##  Question 2: Docker basics
-1. Docker version and system information
+1. To view Docker version and system information
    ```bash
    docker --version
    docker info
@@ -66,6 +67,89 @@ Active board at the end
 <img width="1897" height="823" alt="image" src="https://github.com/user-attachments/assets/a2db47c6-721f-4be0-a98a-de4480093bed" />
 
 <img width="874" height="801" alt="image" src="https://github.com/user-attachments/assets/7f834913-b14e-4988-b626-20df93896a74" />
+
+5. Docker image is a read-only template that contains application code, libraries and configurations.
+   Docker container is a running instance of a docker image. It provides an isolated environment to run the application.
+
+## Question 3: Docker pull
+1.  To Pull python:3.12-slim and nginx:alpine
+   ```bash
+   docker pull python:3.12-slim
+   docker pull nginx:alpine
+   ```
+ 2. To Pull python:3.12 and comapre sizes
+   ```bash
+   docker pull python:3.12
+   docker images
+   ```
+ 3. To Display digest and pull the image using its digest
+   ```bash
+    docker images --digests
+    docker pull python@sha256:df5f432ededef71dda688441d1e57f631
+   ```
+  4. latest tag is risky in production because it doesn't always point to the newest latest version. It can suddenly point to a newly released image which contains untested code causing production to break.
+
+<img width="742" height="576" alt="image" src="https://github.com/user-attachments/assets/037bdc4b-69f9-4b2c-833d-77dd7143dbee" />
+
+<img width="945" height="594" alt="image" src="https://github.com/user-attachments/assets/6a256e9b-737f-41ab-9e21-ac13028bf204" />
+- python:3.12 has a size of 431mb and python:3.12-slim has a size of 45.5mb
+
+
+
+<img width="1429" height="671" alt="image" src="https://github.com/user-attachments/assets/3bcb17a0-66ae-4f44-97f6-7ca9fe1ac369" />
+
+## Question 4: Docker image
+1. Create a Dockerfile
+   ```bash
+   vim Dockerfile
+   ```
+   <img width="360" height="217" alt="image" src="https://github.com/user-attachments/assets/270f67b4-51da-42c1-9e35-a3d59f2b60d6" />
+2. Create a .dockerignore file
+    ```bash
+   vim .dockerignore
+   ```
+   <img width="115" height="97" alt="image" src="https://github.com/user-attachments/assets/f48749c2-be1b-44af-b46d-ab7ae58f9a52" />
+3. To build hello-app:v1 image
+    ```bash
+   docker build -t hello-app:v1 .
+   ```
+4. To run a container using the image on port 5000 and testing it with curl
+    ```bash
+   docker run -d --name hello-v1 -p 5000:5000 hello-app:v1
+   curl http://localhost:5000
+   ```
+5. To build hello-app:v2 image
+    ```bash
+   docker build -t hello-app:v2 .
+   ```
+6. To tag and push the image to Docker hub
+   ```bash
+   docker login
+   docker tag hello-app:v2 gowthampalaniappan/hello-app:v2
+   docker push gowthampalaniappan/hello-app:v2
+   ```
+## Docker hub link: https://hub.docker.com/r/gowthampalaniappan/hello-app
+
+   <img width="920" height="591" alt="image" src="https://github.com/user-attachments/assets/353f4a9c-3c15-4519-b93b-ca9dd55f3c06" />
+
+ WORKDIR /app
+ COPY requirements.txt .
+ RUN pip install -r requirements.txt
+ These layers comes from cached
+   <img width="924" height="461" alt="image" src="https://github.com/user-attachments/assets/ee436cd4-193c-4f11-9028-294cb503acd2" />
+
+docker history output
+   <img width="1021" height="801" alt="image" src="https://github.com/user-attachments/assets/01a5200c-22ec-40c9-b1c4-34d51d8524c3" />
+
+
+
+
+
+   
+
+
+
+  
 
 
 
