@@ -285,9 +285,12 @@ Commands Used:
  Q. Describe the roles of the API server, scheduler, etcd and kubelet in one line each
 
  API Sever: It is the main entry point for kubernetes and handles the request from users.
- Scheduler: It assigns the new pods to nodes
- etcd: Stores kubernetes cluster data and configurations
- Kubelet: It ensures the containers inside the pods are running properly
+ 
+ Scheduler: It decides which node should run a newly created pod
+ 
+ etcd: Maintains kubernetes cluster data and configurations
+ 
+ Kubelet: It ensures the containers inside the pods are running properly. And it runs on each worker node.
 
  
    <img width="936" height="547" alt="Screenshot 2026-12-26 211655" src="https://github.com/user-attachments/assets/1608d00d-3365-4e92-b612-8ac4894e55d6" />
