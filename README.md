@@ -141,7 +141,56 @@ Active board at the end
 docker history output
    <img width="1021" height="801" alt="image" src="https://github.com/user-attachments/assets/01a5200c-22ec-40c9-b1c4-34d51d8524c3" />
 
+# Question 5: Docker volume
+1. Create a named volume hello-data
+   ```bash
+   docker volume create hello-data
+   ```
+2. To inspect the volume
+   ```bash
+   docker volume inspect hello-data
+   ```
+3. To run the app with volume mounted at /data and call it five times
+   ```bash
+   docker run -d --name hello-volume -p 5000:5000 -v hello-data:/data hello-app:v1
+   curl http://localhost:5000
+   curl http://localhost:5000
+   curl http://localhost:5000
+   curl http://localhost:5000
+   curl http://localhost:5000
+   ```
+4. To remove the container and start a new one with same volume and to show the count continues
+   ```bash
+   docker rm -f hello-volume
+   docker run -d --name hello-volume2 -p 5000:5000 -v hello-data:/data hello-app:v1
+   curl http://localhost:5000
+   ```
+5. To run python:3.12-slim with a bind mount of your project folder and show that a file edited on the host is visible inside
+   ```bash
+   echo "File created on host" > bindmount.txt
+   docker run --rm -v "$PWD":/bindm python:3.12-slim cat /bindm/bindmount.txt
+   echo "File modified on host" > bindmount.txt
+   docker run --rm -v "$PWD":/bindm python:3.12-slim cat /bindm/bindmount.txt
+   ```
+6. Compare named volumes and bind mounts:
+ 
+ Named Volumes- It is the storage which is entirely managed by docker. The data persists even after a container is removed.
+ 
+ Bind Mounts- Bind mounts connects to a folder on the host machine to a folder inside a container. And it is managed by the user
 
+ docker volume creation and inspect output
+ <img width="694" height="244" alt="image" src="https://github.com/user-attachments/assets/ec17fdad-410e-4d4b-9d90-70c6789217a8" />
+
+ <img width="926" height="340" alt="image" src="https://github.com/user-attachments/assets/4af5737f-fb19-49e0-ae9f-a2177a509d3c" />
+ Here the count continues even after removing the container and start a new one with the same volume
+
+ <img width="786" height="21" alt="image" src="https://github.com/user-attachments/assets/76ed20ef-251d-47e1-9147-a8890cdeaedd" />
+ <img width="1064" height="86" alt="image" src="https://github.com/user-attachments/assets/2bfed8c7-13de-4ccd-b5c5-00d15bde31b1" />
+
+
+
+
+   
 
 
 
