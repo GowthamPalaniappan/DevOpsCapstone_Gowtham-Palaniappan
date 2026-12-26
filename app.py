@@ -12,7 +12,7 @@ def hello():
  count += 1
  with open(DATA_FILE, "w") as f:
     f.write(str(count))
- greeting = os.getenv("GREETING", "I have modified this file")
+ greeting = os.getenv("GREETING", "This is for jenkins")
  return f"{greeting}! Visits: {count}\n"
 if __name__ == "__main__":
  app.run(host="0.0.0.0", port=5000)
