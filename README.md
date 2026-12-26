@@ -395,6 +395,33 @@ deployment.yaml
 get pv,pvc output
 <img width="1532" height="107" alt="Screenshot 2026-12-27 020030" src="https://github.com/user-attachments/assets/0cae1812-940a-4d9f-8af8-3f46cd3713b2" />
 
+## Question 11: Ansible playbook
+Commands Used:
+```bash
+vim hosts.ini
+vim ansible.cfg
+vim deploy.yml
+ansible-galaxy collection install community.docker
+ansible-playbook deploy.yml -bK
+curl http://localhost:5002
+ansible-playbook deploy.yml -bK
+```
+hosts.ini
+
+<img width="323" height="48" alt="image" src="https://github.com/user-attachments/assets/8a3073f1-1cd3-461c-84fd-f21c14c3adcb" />
+
+ansible.cfg
+
+<img width="229" height="51" alt="image" src="https://github.com/user-attachments/assets/58262709-793f-49a3-ab0f-9ac923d02e36" />
+
+deploy.yml
+
+<img width="470" height="848" alt="image" src="https://github.com/user-attachments/assets/9d484946-3bc1-4872-8acd-230fe756a7ab" />
+
+<img width="930" height="124" alt="image" src="https://github.com/user-attachments/assets/a6166321-0488-44e7-b69a-e794aee5d4fb" />
+<img width="942" height="896" alt="image" src="https://github.com/user-attachments/assets/4ec7b887-9904-4e9e-b923-00198661f7e6" />
+
+
 
 
 
