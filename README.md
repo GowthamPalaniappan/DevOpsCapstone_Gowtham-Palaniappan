@@ -28,12 +28,13 @@ requirements.txt
 ## Question 1: Jira
 Created a Scrum project named "Hello DevOps" and an epic named "Deploy Python hello app" and six stories based on Docker image creation, Docker volume and network, Docker compose, Kubernetes, Ansible, Jenkins. Created a sprint and added the stories to it and started the sprint.
 
-Backlogs
+Backlogs with 6 stories
 <img width="1088" height="359" alt="image" src="https://github.com/user-attachments/assets/cdff2c5b-ab6a-463e-9d54-126264986789" />
 Active board at the start
 <img width="1582" height="875" alt="image" src="https://github.com/user-attachments/assets/357dcdd5-9f9b-44c7-9d49-a83968745799" />
 Active board at the end
-<img width="1582" height="875" alt="image" src="https://github.com/user-attachments/assets/2b66e0af-f969-4695-b584-a961de4ef46d" />
+<img width="1590" height="880" alt="image" src="https://github.com/user-attachments/assets/e4584e5e-125a-4092-bfe8-8f82d94548e7" />
+
 
 ##  Question 2: Docker basics
 1. To view Docker version and system information
