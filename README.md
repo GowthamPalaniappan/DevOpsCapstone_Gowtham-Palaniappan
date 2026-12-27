@@ -425,7 +425,186 @@ deploy.yml
 <img width="942" height="896" alt="image" src="https://github.com/user-attachments/assets/4ec7b887-9904-4e9e-b923-00198661f7e6" />
 
 
+## Question 12: Jenkins simple pipeline
 
+Commands Used:
+ ```bash
+ docker start jenkins
+ docker exec -u root -it jenkins bash
+ #apt update
+ #apt install -y python3 python3-venv python3-pip
+ #exit
+ vim test_app.py
+ vim Jenkinsfile
+ ```
+ Git commit:
+ ```bash
+ git add .
+ git status
+ git commit -m "Add capstone project files"
+ git push -u origin main
+ ```
+ Modifying app.py and run it again and verify
+ ```bash
+ curl http://localhost:5001
+ vim app.py
+ git add app.py
+ git commit -m "Update app.py"
+ git push origin main
+  curl http://localhost:5001
+ ```
+ In jenkins create a new item named DevOps-Capstone and select pipeline. In configuration, select Defenition as from SCM and choose SCm as Git and add the repository url and branch specifier */main and script path is Jenkinsfile. Click save and start the build. And the modify app.py, push it to github and start the build again and check using curl.
+
+ test_app.py
+
+ <img width="454" height="167" alt="image" src="https://github.com/user-attachments/assets/b225716a-9949-4c50-87c7-eb5512233c6d" />
+
+ Jenkinsfile
+
+ <img width="583" height="819" alt="image" src="https://github.com/user-attachments/assets/09b4a017-9ada-44d7-8eb7-2952db997c08" />
+
+<img width="450" height="35" alt="image" src="https://github.com/user-attachments/assets/88aaa287-98c1-4b46-b986-0079e7981ba7" />
+<img width="640" height="238" alt="image" src="https://github.com/user-attachments/assets/3d6a3331-7047-4c51-ac85-9e1f410fe6c9" />
+<img width="430" height="372" alt="image" src="https://github.com/user-attachments/assets/8a7c8ce2-307a-4da0-b539-5147e8265879" />
+<img width="602" height="269" alt="image" src="https://github.com/user-attachments/assets/6bed068b-8549-47b0-99ff-ee441813b581" />
+<img width="569" height="183" alt="image" src="https://github.com/user-attachments/assets/c02ea6c2-9bf2-4a6c-8f9f-d548b7d79be0" />
+<img width="558" height="296" alt="image" src="https://github.com/user-attachments/assets/60b472f6-5d18-4105-bda2-93cbf392d5cd" />
+
+console output
+```bash
+Started by user Gowtham Palaniappan
+Obtained Jenkinsfile from git https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/DevOps-Capstone
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/DevOps-Capstone/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git # timeout=10
+Fetching upstream changes from https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 3410ce8f3a841c7fefa54db2ecb6c1764b8a600a (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 3410ce8f3a841c7fefa54db2ecb6c1764b8a600a # timeout=10
+Commit message: "Merge branch 'main' of https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/DevOps-Capstone/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git # timeout=10
+Fetching upstream changes from https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 3410ce8f3a841c7fefa54db2ecb6c1764b8a600a (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 3410ce8f3a841c7fefa54db2ecb6c1764b8a600a # timeout=10
+Commit message: "Merge branch 'main' of https://github.com/GowthamPalaniappan/DevOpsCapstone_Gowtham-Palaniappan"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Setup)
+[Pipeline] sh
++ python3 -m venv .venv
++ .venv/bin/pip install -r requirements.txt
+Requirement already satisfied: flask in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 1)) (3.1.3)
+Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.1.9)
++ .venv/bin/pip install pytest
+Requirement already satisfied: pytest in ./.venv/lib/python3.13/site-packages (9.2.0)
+Requirement already satisfied: iniconfig>=2 in ./.venv/lib/python3.13/site-packages (from pytest) (2.3.1)
+Requirement already satisfied: packaging>=24 in ./.venv/lib/python3.13/site-packages (from pytest) (26.4)
+Requirement already satisfied: pluggy<2,>=1.6 in ./.venv/lib/python3.13/site-packages (from pytest) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in ./.venv/lib/python3.13/site-packages (from pytest) (2.21.1)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ .venv/bin/pytest test_app.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /var/jenkins_home/workspace/DevOps-Capstone/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /var/jenkins_home/workspace/DevOps-Capstone
+collecting ... collected 1 item
+
+test_app.py::test_home_route PASSED                                      [100%]
+
+============================== 1 passed in 0.11s ===============================
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] sh
++ mkdir -p /var/jenkins_home/workspace/DevOps-Capstone/data
++ [ -f flask.pid ]
++ cat flask.pid
++ kill 1828
++ true
++ sleep 2
++ + echonohup 1747 env
+ DATA_DIR=/var/jenkins_home/workspace/DevOps-Capstone/data JENKINS_NODE_COOKIE=dontKillMe .venv/bin/flask --app app run --host 0.0.0.0 --port 5001
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+[Pipeline] sh
++ seq 1 10
++ curl -f http://localhost:5001
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100    37  100    37    0     0  13314      0 --:--:-- --:--:-- --:--:-- 18500
+I have modified this file! Visits: 3
++ break
++ curl -f http://localhost:5001
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100    37  100    37    0     0  18753      0 --:--:-- --:--:-- --:--:-- 37000
+I have modified this file! Visits: 4
++ echo 4
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+```
+
+
+
+
+ 
 
 
 
