@@ -445,7 +445,7 @@ Commands Used:
  git commit -m "Add capstone project files"
  git push -u origin main
  ```
- Modifying app.py and run it again and verify
+ Modifying the greetings in app.py and run it again and verify
  ```bash
  curl http://localhost:5001
  vim app.py
